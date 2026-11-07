@@ -27,10 +27,10 @@ class CcenterDefsElement extends icms_form_elements_Label
         // switch between lines and JSON (only for a stored form that is not being edited after a refused save)
         if (!$object->isNew() && $object->typedDefs === null) {
             $other = $format === 'json'
-                ? ['lines', defined('_AM_CC_AS_LINES') ? _AM_CC_AS_LINES : 'Show as lines']
-                : ['json', defined('_AM_CC_AS_JSON') ? _AM_CC_AS_JSON : 'Show as JSON'];
+                ? ['lines', _AM_CC_AS_LINES]
+                : ['json', _AM_CC_AS_JSON];
             $url = 'index.php?op=mod&amp;formid=' . (int) $object->getVar('formid', 'n') . '&amp;format=' . $other[0];
-            $note = defined('_AM_CC_FORMAT_NOTE') ? _AM_CC_FORMAT_NOTE : '(unsaved changes are lost; both forms can be saved)';
+            $note = _AM_CC_FORMAT_NOTE;
             $html .= '<div><a href="' . $url . '">' . htmlspecialchars($other[1]) . '</a> <small>' . htmlspecialchars($note) . '</small></div>';
         }
 

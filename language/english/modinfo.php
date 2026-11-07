@@ -66,4 +66,5 @@ if (!defined('_MD_A_MYMENU_MYTPLSADMIN')) {
     define('_MD_A_MYMENU_MYBLOCKSADMIN','Block/Access');
     define('_MD_A_MYMENU_MYPREFERENCES','Prefercenes');
 }
+define('_MI_CCENTER_ADMTABLE_TPL', 'Table of the administration');
 ?>

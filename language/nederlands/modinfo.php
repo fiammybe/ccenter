@@ -6,64 +6,65 @@
 define("_MI_CCENTER_NAME","Contact Center");
 
 // A brief description of this module
-define("_MI_CCENTER_DESC","Contact form with message store and management");
+define("_MI_CCENTER_DESC","Contactformulier met opslag en beheer van berichten");
 
 // Sub Menu
-define("_MI_CCENTER_MYCONTACT", "My Messages");
-define("_MI_CCENTER_MYCHARGE", "Contact for me");
-define("_MI_CCENTER_STAFFDESK", "Staff Desk");
+define("_MI_CCENTER_MYCONTACT", "Mijn berichten");
+define("_MI_CCENTER_MYCHARGE", "Voor mij");
+define("_MI_CCENTER_STAFFDESK", "Medewerkersbalie");
 
 // Admin Menu
-define("_MI_CCENTER_FORMADMIN", "Forms");
-define("_MI_CCENTER_MSGADMIN", "Messages");
-define("_MI_CCENTER_HELP", "About ccenter");
+define("_MI_CCENTER_FORMADMIN", "Formulieren");
+define("_MI_CCENTER_MSGADMIN", "Berichten");
+define("_MI_CCENTER_HELP", "Over ccenter");
 
 // A brief template of this module
-define("_MI_CCENTER_INDEX_TPL", "List of forms");
-define("_MI_CCENTER_FORM_TPL", "Contact form");
-define("_MI_CCENTER_CUST_TPL", "Contact form (custom)");
-define("_MI_CCENTER_CONF_TPL", "Confirm form inputs");
-define("_MI_CCENTER_LIST_TPL", "List of my queries");
-define("_MI_CCENTER_CHARGE_TPL", "List of contact for me");
-define("_MI_CCENTER_MSGS_TPL", "Display contact message");
-define("_MI_CCENTER_RECEPT_TPL", "Display staff desk");
-define("_MI_CCENTER_WIDGET_TPL", "Form widgets");
+define("_MI_CCENTER_INDEX_TPL", "Lijst met formulieren");
+define("_MI_CCENTER_FORM_TPL", "Contactformulier");
+define("_MI_CCENTER_CUST_TPL", "Contactformulier (eigen sjabloon)");
+define("_MI_CCENTER_CONF_TPL", "Invoer van het formulier bevestigen");
+define("_MI_CCENTER_LIST_TPL", "Lijst met mijn berichten");
+define("_MI_CCENTER_CHARGE_TPL", "Lijst met berichten voor mij");
+define("_MI_CCENTER_MSGS_TPL", "Contactbericht tonen");
+define("_MI_CCENTER_RECEPT_TPL", "Medewerkersbalie tonen");
+define("_MI_CCENTER_WIDGET_TPL", "Formulierelementen");
 
 // A brief blocks of this module
-define("_MI_CCENTER_BLOCK_RECEIPT","Contact for me");
-define("_MI_CCENTER_BLOCK_FORM","Contact form");
+define("_MI_CCENTER_BLOCK_RECEIPT","Voor mij");
+define("_MI_CCENTER_BLOCK_FORM","Contactformulier");
 
 // Configs
-define("_MI_CCENTER_LISTS","Number of list items");
-define("_MI_CCENTER_LISTS_DESC","Set number of list show a display");
-define("_MI_CCENTER_DEF_ATTRS","Default options");
-define("_MI_CCENTER_DEF_ATTRS_DESC","Setting form definition and other attribute <a href='help.php#attr'>default options</a>. Example: <tt>size=60,rows=5,cols=50</tt>");
-define("_MI_CCENTER_STATUS_COMBO", "Status selections");
-define("_MI_CCENTER_STATUS_COMBO_DESC","the Format as: <tt>Display-label: [status1[,status2...]]</tt>, include multipule lines. the status is a character from (-,a,b,c). Example: <tt>Open: - a</tt>");
-define("_MI_CCENTER_STATUS_COMBO_DEF","All: - a b c\nOpen: - a\nClosed: b c\n--------:\nWaiting: -\nWorking: a\nReplyed: b\nDone: c\n");
+define("_MI_CCENTER_LISTS","Aantal regels in lijsten");
+define("_MI_CCENTER_LISTS_DESC","Aantal regels dat in een lijst wordt getoond");
+define("_MI_CCENTER_DEF_ATTRS","Standaardopties");
+define("_MI_CCENTER_DEF_ATTRS_DESC","Standaardwaarden voor formulierdefinities, als JSON-object (<a href='help.php#attr'>standaardopties</a>). Voorbeeld: <tt>{&quot;size&quot;:60,&quot;rows&quot;:5,&quot;cols&quot;:50}</tt> (de vroegere vorm <tt>size=60,rows=5</tt> wordt nog gelezen)");
+define("_MI_CCENTER_STATUS_COMBO", "Statuskeuzes");
+define("_MI_CCENTER_STATUS_COMBO_DESC","Opmaak: <tt>Label: [status1[ status2...]]</tt>, meerdere regels mogelijk. De status is een teken uit (-,a,b,c). Voorbeeld: <tt>Open: - a</tt>");
+define("_MI_CCENTER_STATUS_COMBO_DEF","Alles: - a b c\nOpen: - a\nGesloten: b c\n--------:\nWachtend: -\nIn behandeling: a\nBeantwoord: b\nAfgehandeld: c\n");
 
 // Notifications
-define("_MI_CCENTER_GLOBAL_NOTIFY","All forms");
-define("_MI_CCENTER_FORM_NOTIFY","This form");
-define("_MI_CCENTER_MESSAGE_NOTIFY","This Message");
+define("_MI_CCENTER_GLOBAL_NOTIFY","Alle formulieren");
+define("_MI_CCENTER_FORM_NOTIFY","Dit formulier");
+define("_MI_CCENTER_MESSAGE_NOTIFY","Dit bericht");
 
-define("_MI_CCENTER_NEWPOST_NOTIFY","Contact Message");
-define("_MI_CCENTER_NEWPOST_NOTIFY_CAP","Notify contact message");
-define("_MI_CCENTER_NEWPOST_SUBJECT","Post contact message");
+define("_MI_CCENTER_NEWPOST_NOTIFY","Contactbericht");
+define("_MI_CCENTER_NEWPOST_NOTIFY_CAP","Melding bij een nieuw contactbericht");
+define("_MI_CCENTER_NEWPOST_SUBJECT","Nieuw contactbericht");
 
-define("_MI_CCENTER_STATUS_NOTIFY","Update status");
-define("_MI_CCENTER_STATUS_NOTIFY_CAP","Notify status changes");
+define("_MI_CCENTER_STATUS_NOTIFY","Status gewijzigd");
+define("_MI_CCENTER_STATUS_NOTIFY_CAP","Melding bij een statuswijziging");
 define("_MI_CCENTER_STATUS_SUBJECT","Status:[{X_MODULE}]{FORM_NAME}");
 
-define("_MI_SAMPLE_FORM","Create sample form");
-define("_MI_SAMPLE_TITLE","Contact us");
-define("_MI_SAMPLE_DESC","Please send following form when you want contact us.");
-define("_MI_SAMPLE_DEFS","Your name*,size=40\nEmail*,mail,size=60\nAbout*,radio,Site contents,Query about us,Others\nMessage,textarea,cols=50,rows=5");
+define("_MI_SAMPLE_FORM","Voorbeeldformulier aanmaken");
+define("_MI_SAMPLE_TITLE","Neem contact op");
+define("_MI_SAMPLE_DESC","Vul het volgende formulier in om contact met ons op te nemen.");
+define("_MI_SAMPLE_DEFS","Uw naam*,size=40\nE-mail*,mail,size=60\nOnderwerp*,radio,Inhoud van de site,Vraag over ons,Anders\nBericht,textarea,cols=50,rows=5");
 
 // for altsys 
 if (!defined('_MD_A_MYMENU_MYTPLSADMIN')) {
-    define('_MD_A_MYMENU_MYTPLSADMIN','Templates');
-    define('_MD_A_MYMENU_MYBLOCKSADMIN','Block/Access');
-    define('_MD_A_MYMENU_MYPREFERENCES','Prefercenes');
+    define('_MD_A_MYMENU_MYTPLSADMIN','Sjablonen');
+    define('_MD_A_MYMENU_MYBLOCKSADMIN','Blokken/toegang');
+    define('_MD_A_MYMENU_MYPREFERENCES','Voorkeuren');
 }
+define('_MI_CCENTER_ADMTABLE_TPL', 'Tabel van het beheer');
 ?>

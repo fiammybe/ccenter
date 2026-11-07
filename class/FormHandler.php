@@ -8,6 +8,7 @@ class mod_ccenter_FormHandler extends icms_ipf_Handler
     {
         parent::__construct($db, 'form', 'formid', 'title', 'description', 'ccenter');
         $this->_page = 'index.php'; // the form administration (edit and delete links of the table)
+        // the handler is also built outside the administration, where admin.php is not loaded: keep the fallback
         $this->addPermission(
             self::PERM_VIEW,
             defined('_AM_CCENTER_PERM_VIEW') ? _AM_CCENTER_PERM_VIEW : 'Who may use the form',
@@ -215,7 +216,7 @@ class mod_ccenter_FormHandler extends icms_ipf_Handler
     {
         $member = icms::handler('icms_member');
         $groups = $member->getGroupList(new icms_db_criteria_Item('groupid', ICMS_GROUP_ANONYMOUS, '!='));
-        $choices = [0 => defined('_AM_FORM_PRIM_NONE') ? _AM_FORM_PRIM_NONE : 'None'];
+        $choices = [0 => _AM_FORM_PRIM_NONE];
         foreach ($groups as $id => $name) {
             $choices[-$id] = sprintf(_CC_FORM_PRIM_GROUP, $name);
         }
@@ -238,7 +239,7 @@ class mod_ccenter_FormHandler extends icms_ipf_Handler
         $copy = $this->create();
         $row = $source->toRow();
         unset($row['formid']);
-        $row['title'] = (defined('_AM_CC_COPY_OF') ? _AM_CC_COPY_OF : 'Copy of') . ' ' . $row['title'];
+        $row['title'] = _AM_CC_COPY_OF . ' ' . $row['title'];
         $row['mtime'] = time();
         $copy->setValues($row);
         return $copy;

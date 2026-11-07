@@ -38,7 +38,7 @@ define("_MI_CCENTER_BLOCK_FORM","Formulário de contato");
 define("_MI_CCENTER_LISTS","Número de ítens listados");
 define("_MI_CCENTER_LISTS_DESC","Configurar o número de lista que serão mostradas");
 define("_MI_CCENTER_DEF_ATTRS","Atributos padrão");
-define("_MI_CCENTER_DEF_ATTRS_DESC","Configuração das definições do formulário e outros atributos <a href='help.php#attr'>Atributos padrão</a>. Examplo: <tt>tamanho=60,linhas=5,colunas=50</tt>");
+define("_MI_CCENTER_DEF_ATTRS_DESC","Setting form definition and other attribute <a href='help.php#attr'>default options</a>. Example: <tt>{&quot;size&quot;:60,&quot;rows&quot;:5,&quot;cols&quot;:50}</tt> (JSON; the earlier <tt>size=60,rows=5</tt> form is still read)");
 define("_MI_CCENTER_STATUS_COMBO", "Seleção dos status");
 
 define("_MI_CCENTER_STATUS_COMBO_DESC","o formato como: <tt>Mostrar-etiqueta: [status1[,status2...]]</tt>, incluir múltiplas linhas. o status é um caracter do (-,a,b,c). Exemplo: <tt>Abrir: - a</tt>");
@@ -68,4 +68,5 @@ if (!defined('_MD_A_MYMENU_MYTPLSADMIN')) {
     define('_MD_A_MYMENU_MYBLOCKSADMIN','Blocos e Permissões');
     define('_MD_A_MYMENU_MYPREFERENCES','Preferências');
 }
+define('_MI_CCENTER_ADMTABLE_TPL', 'Table of the administration');
 ?>

@@ -113,7 +113,7 @@ function confirm_delete($handler, $msgid)
     icms_core_Message::confirm(
         ["op" => "del", "msgid" => $msgid, "confirm" => 1],
         "msgadm.php",
-        (defined("_AM_CC_DELETE_MSG") ? _AM_CC_DELETE_MSG : "Delete this message for good?") . " (ID:$msgid)",
+        _AM_CC_DELETE_MSG . " (ID:$msgid)",
         _DELETE,
     );
 }

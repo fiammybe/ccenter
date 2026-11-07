@@ -123,6 +123,20 @@ async function verify() {
   const snap = h.sql('SELECT md5(group_concat(body)) FROM icms_ccenter_message');
   await h.updateModule(p);
   assert.equal(h.sql('SELECT md5(group_concat(body)) FROM icms_ccenter_message'), snap);
+  // tables of a 0.x version: no log table, no ctime/atime, short e-mail column, "redirect" instead of "optvars"
+  h.sql(`DROP TABLE icms_ccenter_log; ALTER TABLE icms_ccenter_message DROP COLUMN atime, DROP COLUMN ctime, MODIFY email VARCHAR(100) NOT NULL DEFAULT ''; ALTER TABLE icms_ccenter_form CHANGE optvars redirect TEXT; UPDATE icms_ccenter_form SET redirect='/thanks.php' WHERE formid=${st.formId}`);
+  const out0 = norm(await h.updateModule(p));
+  assert.doesNotMatch(out0, /internal error|Fatal|Warning:/, out0.slice(0, 400));
+  assert.match(out0, /ccenter_log/);
+  assert.equal(h.sql("SHOW TABLES LIKE 'icms_ccenter_log'"), 'icms_ccenter_log');
+  assert.equal(h.sql("SELECT group_concat(COLUMN_NAME ORDER BY ORDINAL_POSITION) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='icms_ccenter_message' AND COLUMN_NAME IN ('ctime','atime')"), 'ctime,atime');
+  assert.equal(h.sql("SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='icms_ccenter_message' AND COLUMN_NAME='email'"), '256');
+  assert.deepEqual(JSON.parse(h.sql(`SELECT optvars FROM icms_ccenter_form WHERE formid=${st.formId}`)), { redirect: '/thanks.php' });
+  const cols = h.sql("SELECT group_concat(COLUMN_NAME) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='icms_ccenter_form'");
+  assert.doesNotMatch(cols, /redirect/);
+  const again = norm(await h.updateModule(p));
+  assert.doesNotMatch(again, /Add new|Change '/, 'a second update changes no table');
+  assert.deepEqual(h.moduleLogLines(), [], 'no PHP diagnostics after the schema steps');
   console.log('upgrade verified for messages', st.sent.map((m) => m.id).join(','));
   await browser.close();
 }

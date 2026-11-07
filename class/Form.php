@@ -201,7 +201,7 @@ class mod_ccenter_Form extends mod_ccenter_Object
     public function getCloneLink()
     {
         $id = (int) $this->vars['formid']['value'];
-        $label = defined('_AM_CC_CLONE') ? _AM_CC_CLONE : 'Clone';
+        $label = _AM_CC_CLONE;
         return '<a href="?op=clone&amp;formid=' . $id . '" title="' . htmlspecialchars($label) . '">' . htmlspecialchars($label) . '</a>';
     }
 

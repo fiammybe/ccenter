@@ -6,12 +6,11 @@
  * where there is no logged-in user, so the primary contact falls back to the webmaster (uid 1).
  */
 
-register_shutdown_function('ccenter_sample_form');
+// $msgs is the report of the module manager (this file is included inside its function)
+$msgs[] = ccenter_sample_form();
 
 function ccenter_sample_form()
 {
-    global $msgs;
-
     require_once dirname(__FILE__) . '/class/autoload.php';
 
     $handler = icms_getModuleHandler('form', 'ccenter');
@@ -27,5 +26,5 @@ function ccenter_sample_form()
     $form->setAllowedGroups([ICMS_GROUP_ANONYMOUS, ICMS_GROUP_USERS]);
     $handler->insert($form, true);
     $handler->setAllowedGroups((int) $form->getVar('formid', 'n'), [ICMS_GROUP_ANONYMOUS, ICMS_GROUP_USERS]);
-    $msgs[] = '&nbsp;&nbsp;<b>' . _MI_SAMPLE_FORM . '</b>';
+    return '&nbsp;&nbsp;<b>' . _MI_SAMPLE_FORM . '</b>';
 }

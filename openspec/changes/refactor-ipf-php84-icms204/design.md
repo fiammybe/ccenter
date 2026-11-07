@@ -196,3 +196,9 @@ admin/index.php (forms)  admin/message.php (messages)  admin/about.php
 - **Removed dead code**: `cc_delete_message()` (it emptied the whole upload folder and had no callers).
 - **Receipt block** keeps its rule (messages of forms where the user is the contact person, or nobody is), now through `MessageHandler::receiptFor()`.
 - **Still in `functions.php`**: widget/POST/template functions (`assign_form_widgets`, `assign_post_values`, `cc_make_widget`, `render_form`, `custom_template`, `check_form_tags`) and the thin wrappers; a `FormRenderer` class is a later, separate step.
+
+## Findings from phase 6 (install, update, release)
+- **`$msgs` scope.** The module manager includes `onInstall`/`onUpdate` files inside its own function, so `$msgs` there is a local variable; the earlier `global $msgs` in `report_message()` and in the installer wrote to another variable and the messages never showed. The scripts now add to `$msgs` at file level.
+- **`define()` in `onupdate.php`** (`LOG`, `MSG`, `FORM`) is gone: it raised a warning when the file was loaded twice.
+- **Requirements keys** (`min_php`, `min_icms`) are not read by ImpressCMS 2.0.4; they are set for releases that check them.
+- **Languages.** ImpressCMS falls back to English per *file*, not per constant, so completeness per language is enforced by a unit test instead of by runtime fallbacks. Non-UTF-8 packs (Portuguese) are only extended with ASCII.

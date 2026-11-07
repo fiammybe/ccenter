@@ -45,11 +45,11 @@
 - [x] 5.5 Templates keep names and variables; the form title in the message lists is now escaped
 
 ## 6. Install / update / release
-- [ ] 6.1 `icms_version.php` 2.0 manifest, `object_items`, no globals
-- [ ] 6.2 `oninstall.php` via handler (sample form as JSON) [done in phase 2]; `onupdate.php` idempotent incl. chunked JSON conversion of `defs`, `optvars`, `body` and the `def_attrs` preference [done in phase 2, `mod_ccenter_Migration`]; `grpperm` migration to group permissions [done in phase 3]; the old schema steps in `onupdate.php` still use string-built SQL
-- [ ] 6.3 Language files (the English `def_attrs` description already shows the JSON form; the other languages follow): consistent constant sets, English fallback; remove `language/japanese` (EUC-JP)
-- [ ] 6.4 README, release notes, upgrade notes (removed helpers, requirements)
-- [ ] 6.5 Full regression on 8.2/8.3/8.4, upgrade test from 1.0 data set
+- [x] 6.1 `icms_version.php`: version 2.0 (status Final), requirements keys (`min_php`, `min_icms`; 2.0.4 ignores them), no globals; `object_items` deliberately not set
+- [x] 6.2 `oninstall.php` creates the sample form directly (no shutdown function) and reports through `$msgs`; `onupdate.php` is two calls: `mod_ccenter_Schema::run()` (old table steps, each checks first, reports in `$msgs`; before, `report_message()` wrote to the wrong `$msgs`) and `mod_ccenter_Migration::run()`. The upgrade test also drops the 0.x structure (log table, `ctime`/`atime`, short e-mail column, `redirect`) and checks the update restores it and a second update changes nothing
+- [x] 6.3 Language files: `japanese` removed; the same constants in every language (unit test `LanguageTest`, which also checks that the code only uses constants English defines); `nederlands` completed and translated (not `help.html`, which falls back to English); Portuguese, Japanese and the new texts in German are English or translated as marked in the release notes; the in-code English fallbacks are gone (except the two permission captions of `FormHandler`, which is also built outside the administration)
+- [x] 6.4 `README.md`, `RELEASE-NOTES-2.0.md` (requirements, upgrade notes, rollback)
+- [x] 6.5 Full regression on 8.2/8.3/8.4 on fresh stacks (51 e2e tests, 88 unit tests, PHPStan, lint) and the upgrade test on all three. The GitHub workflow has still not been run
 
 ## 7. Decisions (resolved)
 - [x] 7.1 No upstream fix for `FILTER_SANITIZE_STRING`
