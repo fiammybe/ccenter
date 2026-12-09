@@ -64,4 +64,5 @@ define('_MD_EVAL_VAL_MAX','良い');
 define("_MD_EXPORT_CHARSET", "UTF-8");
 define('_MD_EXPORT_CSV','CSV形式');
 define('_MD_EXPORT_RANGE','期間');
+define('_MD_TOKEN_ERR', 'The form has expired or was not sent from this site. Please check your input and send it again.');
 ?>

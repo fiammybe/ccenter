@@ -75,4 +75,12 @@ reply_comment=Adicionar mensagem no correio de resposta automática
 reply_use_comtpl=Adicionar mensagem de e-mail para ser modelo
 others=Outras variáveis ("Name=Valor" style)
 ');
+define('_AM_CC_AS_JSON', 'Show as JSON');
+define('_AM_CC_AS_LINES', 'Show as lines');
+define('_AM_CC_CLONE', 'Clone');
+define('_AM_CC_COPY_OF', 'Copy of');
+define('_AM_CC_DELETE_MSG', 'Delete this message for good?');
+define('_AM_CC_FORMAT_NOTE', '(unsaved changes are lost; both forms can be saved)');
+define('_AM_CCENTER_PERM_VIEW', 'Who may use the form');
+define('_AM_CCENTER_PERM_VIEW_DSC', 'Groups that may fill in the form');
 ?>

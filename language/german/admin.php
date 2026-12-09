@@ -74,4 +74,12 @@ reply_comment=Nachricht hinzufügen in automatische E-Mail
 reply_use_comtpl=Hinzufügen Nachricht an e-Mail-Vorlage
 others=Andere Variablen ("Name=Value"-Stil)
 ');
+define('_AM_CC_AS_JSON', 'Als JSON anzeigen');
+define('_AM_CC_AS_LINES', 'Als Zeilen anzeigen');
+define('_AM_CC_CLONE', 'Kopieren');
+define('_AM_CC_COPY_OF', 'Kopie von');
+define('_AM_CC_DELETE_MSG', 'Diese Nachricht endgültig löschen?');
+define('_AM_CC_FORMAT_NOTE', '(nicht gespeicherte Änderungen gehen verloren; beide Formen können gespeichert werden)');
+define('_AM_CCENTER_PERM_VIEW', 'Wer darf das Formular verwenden');
+define('_AM_CCENTER_PERM_VIEW_DSC', 'Gruppen, die das Formular ausfüllen dürfen');
 ?>

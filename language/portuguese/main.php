@@ -65,4 +65,5 @@ define('_MD_EVAL_VAL_MAX','bom');
 define("_MD_EXPORT_CHARSET", "UTF-8");
 define('_MD_EXPORT_CSV','Formato CSV');
 define('_MD_EXPORT_RANGE','Faixa');
+define('_MD_TOKEN_ERR', 'The form has expired or was not sent from this site. Please check your input and send it again.');
 ?>

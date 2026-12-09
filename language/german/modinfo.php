@@ -37,7 +37,7 @@ define("_MI_CCENTER_BLOCK_FORM","Kontaktformular");
 define("_MI_CCENTER_LISTS","Number of list items");
 define("_MI_CCENTER_LISTS_DESC","Set number of list show a display");
 define("_MI_CCENTER_DEF_ATTRS","Standardeinstellungen");
-define("_MI_CCENTER_DEF_ATTRS_DESC","Setting form definition and other attribute <a href='help.php#attr'>default options</a>. Example: <tt>size=60,rows=5,cols=50</tt>");
+define("_MI_CCENTER_DEF_ATTRS_DESC","Standardwerte für Formulardefinitionen als JSON-Objekt (<a href='help.php#attr'>Standardoptionen</a>). Beispiel: <tt>{&quot;size&quot;:60,&quot;rows&quot;:5,&quot;cols&quot;:50}</tt> (die frühere Form <tt>size=60,rows=5</tt> wird weiterhin gelesen)");
 define("_MI_CCENTER_STATUS_COMBO", "Statusauswahl");
 define("_MI_CCENTER_STATUS_COMBO_DESC","the Format as: <tt>Display-label: [status1[,status2...]]</tt>, include multipule lines. the status is a character from (-,a,b,c). Example: <tt>Open: - a</tt>");
 define("_MI_CCENTER_STATUS_COMBO_DEF","Alle: - a b c\nOffen: - a\nGeschlossen: b c\n--------:\nWartend: -\nin Bearbeitung: a\nGeantwortet: b\nFertig: c\n");
@@ -66,4 +66,5 @@ if (!defined('_MD_A_MYMENU_MYTPLSADMIN')) {
     define('_MD_A_MYMENU_MYBLOCKSADMIN','Blöcke/Gruppen');
     define('_MD_A_MYMENU_MYPREFERENCES','Einstellungen');
 }
+define('_MI_CCENTER_ADMTABLE_TPL', 'Tabelle der Verwaltung');
 ?>

@@ -64,4 +64,5 @@ define('_MD_EVAL_VAL_MAX','Sehr gut');
 define("_MD_EXPORT_CHARSET", "UTF-8");
 define('_MD_EXPORT_CSV','CSV Format');
 define('_MD_EXPORT_RANGE','Auswahl');
+define('_MD_TOKEN_ERR', 'Das Formular ist abgelaufen oder wurde nicht von dieser Seite gesendet. Bitte prüfen Sie Ihre Eingaben und senden Sie das Formular erneut.');
 ?>
