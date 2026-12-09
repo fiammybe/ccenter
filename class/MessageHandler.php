@@ -136,8 +136,8 @@ class mod_ccenter_MessageHandler extends icms_ipf_Handler
         return $this->getObjects($criteria);
     }
 
-    /** Permanently deleting a message (e.g. from the administration table) also removes what belongs to it. */
-    public function delete(&$obj, $force = false)
+    /** Handler event: permanently deleting a message (by any caller) also removes what belongs to it. */
+    public function beforeDelete($obj)
     {
         $msgid = (int) $obj->getVar('msgid', 'n');
         $module = icms::handler('icms_module')->getByDirname('ccenter');
@@ -146,7 +146,7 @@ class mod_ccenter_MessageHandler extends icms_ipf_Handler
         $db->queryF('DELETE FROM ' . $db->prefix('xoopscomments') . ' WHERE com_modid=' . $mid . ' AND com_itemid=' . $msgid);
         $db->queryF('DELETE FROM ' . $db->prefix('xoopsnotifications') . ' WHERE not_modid=' . $mid . " AND not_category='message' AND not_itemid=" . $msgid);
         mod_ccenter_Attachments::removeAll($msgid);
-        return parent::delete($obj, $force);
+        return true;
     }
 
     /** @return int[] */

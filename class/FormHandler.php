@@ -246,14 +246,14 @@ class mod_ccenter_FormHandler extends icms_ipf_Handler
     }
 
     /**
-     * Delete a form with its messages, log lines and permission. Uploaded files, comments and notification
-     * subscriptions of the messages are cleaned up as well.
+     * Handler event before a form is deleted (by any caller, IPF included): remove its messages, log lines and
+     * permission. Uploaded files, comments and notification subscriptions of the messages are cleaned up as well.
+     * An event and not an override of delete(): ImpressCMS 2.0 takes the object by reference there, 2.1 by value.
      *
      * @param mod_ccenter_Form $obj
-     * @param bool             $force
      * @return bool
      */
-    public function delete(&$obj, $force = false)
+    public function beforeDelete($obj)
     {
         $formId = (int) $obj->getVar('formid', 'n');
         $messages = icms_getModuleHandler('message', 'ccenter');
@@ -262,7 +262,7 @@ class mod_ccenter_FormHandler extends icms_ipf_Handler
         }
         icms_getModuleHandler('log', 'ccenter')->deleteAll(new icms_db_criteria_Item('fidref', $formId), true);
         icms::handler('icms_member_groupperm')->deleteByModule($this->moduleId(), self::PERM_VIEW, $formId);
-        return parent::delete($obj, $force);
+        return true;
     }
 
     /**

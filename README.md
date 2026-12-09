@@ -10,7 +10,7 @@ Contact Center is an ImpressCMS module to create and manage web forms like "Cont
  * Access to a form through ImpressCMS group permissions
 
 ## Requirements
- * ImpressCMS 2.0.4
+ * ImpressCMS 2.0.4 (also tested on the `main` branch, 2.1.0 Beta)
  * PHP 8.2, 8.3 or 8.4
  * MySQL or MariaDB
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a clean ImpressCMS 2.0.4 + ccenter test stack for one PHP version and run the installer.
+# Build a clean ImpressCMS (2.0.4, or main/2.1) + ccenter test stack for one PHP version and run the installer.
 #   tests/setup.sh 8.3            -> http://localhost:8083
 # Environment:
 #   ICMS_SRC   path to an ImpressCMS 2.0.4 checkout (the directory that contains htdocs/)
@@ -19,9 +19,15 @@ rm -rf "$WORK"; mkdir -p "$WORK/htdocs" "$WORK/trust"
 rsync -a "$ICMS_SRC/htdocs/" "$WORK/htdocs/"
 mkdir -p "$WORK/htdocs/modules/ccenter"
 
+# ImpressCMS 2.1 (main) loads its libraries through Composer; 2.0.4 ships them.
+if [ -f "$WORK/htdocs/composer.json" ] && [ ! -f "$WORK/htdocs/vendor/autoload.php" ]; then
+  ( cd "$WORK/htdocs" && composer install --no-dev --no-interaction --no-progress --ignore-platform-reqs -q )
+fi
+
 # Test-only patch of the *copy* of core: the ICMS error handler swallows runtime warnings/notices/deprecations,
 # so forward them to the PHP error log where the smoke tests can look for module-originated entries.
 LOGGER="$WORK/htdocs/libraries/icms/core/Logger.php"
+[ -f "$LOGGER" ] || LOGGER="$WORK/htdocs/libraries/Icms/Core/Logger.php"   # 2.1
 python3 - "$LOGGER" <<'PY'
 import sys
 p = sys.argv[1]

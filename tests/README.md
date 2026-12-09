@@ -10,7 +10,7 @@
 ## End-to-end
 
 ```bash
-export ICMS_SRC=/path/to/impresscms          # checkout of ImpressCMS 2.0.4 (contains htdocs/)
+export ICMS_SRC=/path/to/impresscms          # checkout of ImpressCMS 2.0.4 or main/2.1 (contains htdocs/; for 2.1 setup.sh runs composer install)
 cd tests/e2e && npm ci && cd ..              # Playwright (or point NODE_PATH at a global install)
 tests/setup.sh 8.3                           # stack on http://localhost:8083, ImpressCMS installed, ccenter installed
 cd e2e && BASE_URL=http://localhost:8083 COMPOSE_PROJECT=ccenter-83 npm test
@@ -59,3 +59,9 @@ These tests are the safety net for the planned JSON migration.
 * ImpressCMS keeps sessions in the database without locking; do not leave tabs open that keep making requests
   (the smoke tests close every page they open) and do not use a separate HTTP client for an authenticated session
   (form tokens are bound to the User-Agent).
+
+### ImpressCMS main (2.1)
+`setup.sh` also builds a stack from a checkout of the `main` branch of ImpressCMS/impresscms: it runs `composer install` in the copy of
+`htdocs/`, patches the namespaced logger (`libraries/Icms/Core/Logger.php`) and follows the 13 installer steps (2.1 adds "Vendor setup").
+The 2.1 installer does not install Protector, so the test helpers skip their Protector cleanup when its table is missing.
+PHPStan only works against 2.0.4: on 2.1 the `icms_*` class names are runtime aliases that static analysis does not see.

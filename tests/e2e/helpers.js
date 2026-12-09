@@ -18,7 +18,17 @@ function compose(args, input) {
 const phpLog = () => compose(['exec', '-T', 'web', 'cat', '/var/log/php_errors.log']);
 const clearPhpLog = () => compose(['exec', '-T', 'web', 'sh', '-c', ': > /var/log/php_errors.log']);
 const dropAdminMenuCache = () => compose(['exec', '-T', 'web', 'sh', '-c', 'rm -f /var/www/html/cache/adminmenu_*.php']);
-const sql = (q) => compose(['exec', '-T', 'db', 'mariadb', '-uroot', '-proot', 'icms', '-N', '-B', '--raw', '-e', q]).trim();
+const rawSql = (q) => compose(['exec', '-T', 'db', 'mariadb', '-uroot', '-proot', 'icms', '-N', '-B', '--raw', '-e', q]).trim();
+// Protector is installed by the 2.0.4 installer but not by the 2.1 one: leave out statements on its tables when they are missing.
+let hasProtector;
+function sql(q) {
+  if (/protector_access/.test(q)) {
+    if (hasProtector === undefined) hasProtector = rawSql("SHOW TABLES LIKE 'icms_protector_access'") !== '';
+    if (!hasProtector) q = q.split(';').filter((s) => !/protector_access/.test(s)).join(';');
+    if (!q.trim().replace(/;/g, '').trim()) return '';
+  }
+  return rawSql(q);
+}
 
 // Log lines that point at module code or at its compiled templates (core/Protector noise is ignored on purpose).
 function moduleLogLines() {

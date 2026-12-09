@@ -36,5 +36,5 @@ Re-install the earlier files. Forms keep their `grpperm`; form definitions can b
 (`?format=lines`), and message bodies in JSON are not readable by the earlier version (restore the backup of `ccenter_message`).
 
 ## Tests
-End-to-end tests on PHP 8.2, 8.3 and 8.4, unit tests, PHPStan (level 1) and an upgrade test from the earlier version
+End-to-end tests on PHP 8.2, 8.3 and 8.4 against ImpressCMS 2.0.4 and against the `main` branch (2.1.0 Beta), unit tests, PHPStan (level 1) and an upgrade test from the earlier version
 (including a 0.x table layout). The GitHub workflow in `.github/workflows/ci.yml` has not been run yet; the PHPCompatibility check is therefore unverified.

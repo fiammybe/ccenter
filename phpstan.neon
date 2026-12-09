@@ -6,8 +6,8 @@ parameters:
     paths:
         - .
     excludePaths:
-        - vendor
-        - tools
+        - vendor (?)
+        - tools (?)
         - tests
         - language
     scanDirectories:
